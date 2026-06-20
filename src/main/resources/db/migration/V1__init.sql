@@ -1,0 +1,2 @@
+-- Initial empty migration
+-- Placeholder for future schema changes

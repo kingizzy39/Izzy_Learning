@@ -1,0 +1,31 @@
+# Production-specific overrides
+
+spring:
+  datasource:
+    # Use environment variables for credentials
+    url: jdbc:postgresql://${DB_HOST:prod-db}:5432/${DB_NAME:izzy_learning}
+    username: ${DB_USER:prod_user}
+    password: ${DB_PASS:prod_pass}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+  redis:
+    host: ${REDIS_HOST:prod-redis}
+    port: ${REDIS_PORT:6379}
+
+# Production logging
+logging:
+  level:
+    root: WARN
+    org.hibernate.SQL: OFF
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/application.log
+    max-size: 10MB
+    max-history: 30
+    total-size-cap: 300MB
+
+# Strict security settings (CSRF enabled, secure headers, etc.)

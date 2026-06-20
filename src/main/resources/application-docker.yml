@@ -1,0 +1,25 @@
+# Docker-specific configuration overrides
+
+# Server configuration (can be overridden by environment if needed)
+server:
+  port: 8080
+
+# Spring DataSource configuration for Docker environment
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/izzy_learning
+    username: izzy_user
+    password: izzy_pass
+  jpa:
+    hibernate:
+      ddl-auto: validate # Keep validation enabled as requested
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  redis:
+    host: redis
+    port: 6379
